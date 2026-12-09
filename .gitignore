@@ -2,3 +2,15 @@ __pycache__/
 *.pyc
 .DS_Store
 .ipynb_checkpoints/
+# never commit data, weights or outputs
+*.mp4
+*.mkv
+*.avi
+*.pkl
+*.npz
+*.pt
+*.pth
+*.csv
+measurement/results/
+measurement/weights/
+measurement/third_party/
