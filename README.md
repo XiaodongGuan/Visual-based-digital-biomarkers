@@ -3,7 +3,8 @@
 Code for the measurement of the Timed Up and Go (TUG) test from video, in stroke patients and healthy controls.
 The code finds the TUG phases in a clinical-assessment video and computes kinematic biomarkers for each phase.
 
-This repository contains code only. It contains no videos, annotations, clinical data, results or model weights.
+This repository contains the code and the 3D pose data of the study. It contains no videos, annotations,
+clinical data, results or model weights.
 
 ## Folders
 
@@ -11,6 +12,7 @@ This repository contains code only. It contains no videos, annotations, clinical
 |---|---|---|
 | [`measurement/`](measurement/) | Video to temporal segmentation. Detects and tracks the people in one video, identifies the patient, and labels each frame as walk, stand or sit. It also finds the transitions (sit-to-stand, stand-to-sit) and the turns. Output: one segment table (JSON and CSV) for each video. | [`measurement/README.md`](measurement/README.md) |
 | [`analysis_scripts/`](analysis_scripts/) | Biomarkers and statistics. Computes the kinematic signals and biomarkers of each TUG phase from 3D pose, scores the automatic segmentation against the manual annotation, compares patients with controls, and makes the tables and figures of the manuscript. | [`analysis_scripts/README.md`](analysis_scripts/README.md) |
+| [`data/`](data/) | 3D pose (MeTRAbs, SMPL-24) of the 69 recordings that the manuscript analyses (52 controls, 17 patients), and the vertical direction of each camera. | [`data/README.md`](data/README.md) |
 
 ## How the two folders connect
 
@@ -43,7 +45,8 @@ clinical scores (Tinetti, NIHSS, …) ──┤
 
 ## Data and privacy
 
-The study data are clinical and are not shared. Before publication, all data, local paths, data file names,
+The videos, annotations and clinical data are not shared. The 3D pose data in [`data/`](data/) contain no
+images, clinical scores or demographic data. Before publication, all data, local paths, data file names,
 recording dates and participant details were removed from the code. Participants keep only their
 sequential study codes (`subjectNNN`, `patientNNN`), which the code uses to find files.
 
